@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nikhil Patil | 3D Open-World Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sky: #0a0f1e;
+      --hud-bg: rgba(6, 11, 22, 0.55);
+      --hud-border: rgba(164, 255, 237, 0.35);
+      --text: #eaf4ff;
+      --muted: #97a9bf;
+      --neon: #00ffcc;
+      --warning: #ffcf7d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 15%, #1d2744 0%, var(--sky) 45%, #050810 100%);
+      color: var(--text);
+      font-family: "Space Mono", monospace;
+    }
+
+    #app {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    #scene {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #loading-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(120deg, #03060f, #0a1122 60%, #071016);
+      transition: opacity 0.5s ease;
+    }
+
+    #loading-screen.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .loading-card {
+      width: min(86vw, 540px);
+      border: 1px solid rgba(0, 255, 204, 0.3);
+      border-radius: 16px;
+      padding: 1.5rem;
+      background: rgba(11, 18, 34, 0.72);
+      backdrop-filter: blur(8px);
+    }
+
+    .loading-title {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      letter-spacing: 0.12em;
+      margin-bottom: 0.8rem;
+    }
+
+    .loading-sub {
+      color: var(--muted);
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .progress-wrap {
+      height: 9px;
+      border-radius: 100px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    #progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00ffcc, #8bffd9);
+      transition: width 0.18s ease;
+    }
+
+    #hud {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    #controls-hint,
+    #zone-name,
+    #intro-text {
+      position: absolute;
+      border: 1px solid var(--hud-border);
+      background: var(--hud-bg);
+      backdrop-filter: blur(8px);
+      border-radius: 12px;
+      padding: 0.55rem 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    #controls-hint {
+      left: 1rem;
+      bottom: 1rem;
+      font-size: 0.74rem;
+      color: var(--muted);
+      max-width: min(46ch, 72vw);
+    }
+
+    #zone-name {
+      left: 50%;
+      bottom: 1rem;
+      transform: translateX(-50%);
+      font-family: "Syne", sans-serif;
+      font-size: clamp(1rem, 2vw, 1.35rem);
+      letter-spacing: 0.12em;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      color: #fff3d6;
+    }
+
+    #intro-text {
+      left: 50%;
+      top: 1rem;
+      transform: translateX(-50%);
+      font-size: 0.75rem;
+      color: var(--warning);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    #zone-prompt {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(0, 8, 20, 0.82);
+      padding: 0.45rem 0.75rem;
+      font-size: 0.72rem;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      white-space: nowrap;
+    }
+
+    #mini-map-wrap {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 170px;
+      border-radius: 14px;
+      border: 1px solid var(--hud-border);
+      overflow: hidden;
+      background: rgba(8, 14, 30, 0.7);
+      backdrop-filter: blur(6px);
+      pointer-events: none;
+    }
+
+    #mini-map {
+      width: 100%;
+      height: 170px;
+      display: block;
+    }
+
+    #overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      opacity: 0;
+      display: grid;
+      place-items: center;
+      background: rgba(2, 4, 8, 0.42);
+      backdrop-filter: blur(2px);
+    }
+
+    #overlay.active {
+      pointer-events: auto;
+      opacity: 1;
+    }
+
+    .modal {
+      width: min(94vw, 980px);
+      max-height: min(88vh, 900px);
+      overflow-y: auto;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: linear-gradient(160deg, rgba(8, 13, 26, 0.83), rgba(13, 22, 39, 0.68));
+      backdrop-filter: blur(14px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      padding: 1.4rem;
+      transform: translateY(50px);
+      opacity: 0;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .modal-title {
+      font-family: "Syne", sans-serif;
+      letter-spacing: 0.08em;
+      font-size: clamp(1.1rem, 2.8vw, 2rem);
+    }
+
+    .modal-subtitle {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 0.22rem;
+    }
+
+    .close-btn {
+      pointer-events: auto;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      width: 34px;
+      height: 34px;
+      background: rgba(255, 255, 255, 0.06);
+      color: white;
+      font-size: 1.05rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .content-card {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 0.9rem;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .card-title {
+      font-family: "Syne", sans-serif;
+      margin-bottom: 0.4rem;
+      font-size: 0.98rem;
+      letter-spacing: 0.04em;
+    }
+
+    .card-meta {
+      color: var(--warning);
+      font-size: 0.74rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .content-list {
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .content-list li {
+      padding: 0.55rem;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 0.88rem;
+      line-height: 1.35;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.8rem;
+    }
+
+    .links a {
+      pointer-events: auto;
+      text-decoration: none;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #fff;
+      padding: 0.42rem 0.72rem;
+      font-size: 0.8rem;
+    }
+
+    #mobile-controls {
+      position: absolute;
+      right: 0.9rem;
+      bottom: 0.9rem;
+      display: none;
+      pointer-events: auto;
+      z-index: 15;
+    }
+
+    .dpad {
+      width: 132px;
+      height: 132px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .dpad button {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      background: rgba(5, 10, 22, 0.65);
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .dpad button:active,
+    .dpad button.active {
+      background: rgba(0, 255, 204, 0.18);
+      border-color: rgba(0, 255, 204, 0.8);
+    }
+
+    .up {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .left {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .enter {
+      grid-column: 2;
+      grid-row: 2;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+    }
+
+    .right {
+      grid-column: 3;
+      grid-row: 2;
+    }
+
+    .down {
+      grid-column: 2;
+      grid-row: 3;
+    }
+
+    @media (max-width: 900px) {
+      #mini-map-wrap {
+        width: 140px;
+      }
+
+      #mini-map {
+        height: 140px;
+      }
+
+      #controls-hint {
+        max-width: 56vw;
+      }
+    }
+
+    @media (max-width: 760px), (pointer: coarse) {
+      #mobile-controls {
+        display: block;
+      }
+    }
+
+    /* ── Mode Select ─────────────────────────────────── */
+    #mode-select {
+      position: absolute;
+      inset: 0;
+      z-index: 45;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(120deg, #03060f, #0a1122 60%, #071016);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.55s ease;
+    }
+    #mode-select.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #mode-select.gone {
+      display: none;
+    }
+    .ms-inner {
+      width: min(94vw, 900px);
+      text-align: center;
+      padding: 1.5rem;
+    }
+    .ms-name {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      letter-spacing: 0.18em;
+      color: var(--neon);
+      text-shadow: 0 0 36px rgba(0, 255, 204, 0.35);
+      margin-bottom: 0.35rem;
+    }
+    .ms-tagline {
+      color: var(--muted);
+      font-size: 0.88rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .ms-prompt {
+      color: var(--warning);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 2.2rem;
+    }
+    .ms-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+    .ms-card {
+      border: 1px solid rgba(0, 255, 204, 0.18);
+      border-radius: 18px;
+      padding: 1.8rem 1.4rem;
+      background: rgba(11, 18, 34, 0.78);
+      backdrop-filter: blur(10px);
+      color: white;
+      cursor: pointer;
+      text-align: left;
+      font-family: "Space Mono", monospace;
+      transition: border-color 0.22s, transform 0.22s, box-shadow 0.22s;
+    }
+    .ms-card:hover {
+      border-color: var(--neon);
+      transform: translateY(-5px);
+      box-shadow: 0 20px 50px rgba(0, 255, 204, 0.1);
+    }
+    .ms-card-tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      color: var(--neon);
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .ms-card-title {
+      font-family: "Syne", sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.07em;
+      margin-bottom: 0.55rem;
+      color: #fff;
+    }
+    .ms-card-desc {
+      color: var(--muted);
+      font-size: 0.79rem;
+      line-height: 1.65;
+    }
+    @media (max-width: 580px) {
+      .ms-cards { grid-template-columns: 1fr; }
+    }
+
+    /* ── Tour HUD ─────────────────────────────────── */
+    #tour-hud {
+      position: absolute;
+      top: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 16;
+      display: none;
+      align-items: center;
+      gap: 0.9rem;
+      border: 1px solid var(--hud-border);
+      background: var(--hud-bg);
+      backdrop-filter: blur(8px);
+      border-radius: 999px;
+      padding: 0.38rem 0.5rem 0.38rem 1rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--warning);
+      white-space: nowrap;
+    }
+    #tour-hud.active { display: flex; }
+    #tour-skip-btn {
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.67rem;
+      font-family: "Space Mono", monospace;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      transition: color 0.15s, background 0.15s;
+    }
+    #tour-skip-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.14); }
+
+    /* ── Classic View ─────────────────────────────── */
+    #classic-view {
+      position: absolute;
+      inset: 0;
+      z-index: 35;
+      overflow-y: auto;
+      background: rgba(2, 5, 14, 0.52);
+      display: none;
+      font-family: "Space Mono", monospace;
+    }
+    #classic-view.active { display: block; }
+    .cv-header {
+      text-align: center;
+      padding: 4rem 1.5rem 2.5rem;
+      border-bottom: 1px solid rgba(0, 255, 204, 0.14);
+      background: rgba(5, 10, 24, 0.68);
+      backdrop-filter: blur(24px) saturate(1.2);
+      -webkit-backdrop-filter: blur(24px) saturate(1.2);
+    }
+    .cv-name {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      letter-spacing: 0.18em;
+      color: var(--neon);
+      text-shadow: 0 0 48px rgba(0, 255, 204, 0.38), 0 0 100px rgba(0, 255, 204, 0.12);
+      margin-bottom: 0.5rem;
+    }
+    .cv-title {
+      color: var(--warning);
+      font-size: 0.9rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+    .cv-summary {
+      color: var(--muted);
+      font-size: 0.84rem;
+      max-width: 54ch;
+      margin: 0 auto 1.8rem;
+      line-height: 1.75;
+    }
+    .cv-back {
+      display: inline-block;
+      border: 1px solid rgba(0, 255, 204, 0.38);
+      border-radius: 999px;
+      padding: 0.5rem 1.4rem;
+      background: rgba(0, 255, 204, 0.05);
+      color: var(--neon);
+      font-family: "Space Mono", monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: background 0.22s, box-shadow 0.22s, border-color 0.22s;
+    }
+    .cv-back:hover {
+      background: rgba(0, 255, 204, 0.14);
+      border-color: rgba(0, 255, 204, 0.7);
+      box-shadow: 0 0 22px rgba(0, 255, 204, 0.28);
+    }
+    .cv-body {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 2rem 1.2rem 5rem;
+      display: grid;
+      gap: 1.4rem;
+    }
+    .cv-section {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 1.4rem;
+      background: rgba(9, 15, 30, 0.58);
+      backdrop-filter: blur(20px) saturate(1.15);
+      -webkit-backdrop-filter: blur(20px) saturate(1.15);
+      box-shadow: 0 4px 28px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: border-color 0.25s, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s;
+    }
+    .cv-section:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+      transform: translateY(-5px);
+      box-shadow: 0 18px 52px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    }
+    .cv-section:hover .cv-sec-dot {
+      transform: scale(1.5);
+      filter: brightness(1.5) drop-shadow(0 0 4px currentColor);
+    }
+    .cv-sec-head {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+      flex-wrap: wrap;
+    }
+    .cv-sec-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      transition: transform 0.25s, filter 0.25s;
+    }
+    .cv-sec-title {
+      font-family: "Syne", sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      flex: 1;
+    }
+    .cv-sec-sub {
+      color: var(--muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+    }
+    /* Hover effects for list items inside classic view */
+    #classic-view .content-list li {
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    #classic-view .content-list li:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.24);
+      transform: translateX(5px);
+    }
+    /* Hover effects for experience cards inside classic view */
+    #classic-view .content-card {
+      background: rgba(255, 255, 255, 0.025);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: background 0.22s, border-color 0.22s, box-shadow 0.22s, transform 0.22s;
+    }
+    #classic-view .content-card:hover {
+      background: rgba(255, 255, 255, 0.055);
+      border-color: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+      transform: translateY(-2px);
+    }
+    /* Hover effects for links inside classic view */
+    #classic-view .links a {
+      transition: background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
+    }
+    #classic-view .links a:hover {
+      background: rgba(0, 255, 204, 0.12);
+      border-color: rgba(0, 255, 204, 0.52);
+      color: var(--neon);
+      box-shadow: 0 0 14px rgba(0, 255, 204, 0.22);
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene"></canvas>
+
+    <div id="loading-screen">
+      <div class="loading-card">
+        <h1 class="loading-title">NIKHIL.DEV</h1>
+        <p class="loading-sub">Loading World...</p>
+        <div class="progress-wrap"><div id="progress-bar"></div></div>
+      </div>
+    </div>
+
+    <div id="mode-select">
+      <div class="ms-inner">
+        <h1 class="ms-name">NIKHIL.DEV</h1>
+        <p class="ms-tagline">Full Stack &amp; App Developer</p>
+        <p class="ms-prompt">Choose how you want to explore</p>
+        <div class="ms-cards">
+          <button class="ms-card" data-mode="drive">
+            <span class="ms-card-tag">Interactive</span>
+            <h3 class="ms-card-title">DRIVE YOURSELF</h3>
+            <p class="ms-card-desc">Take control of the car. Drive around the open world and discover each section at your own pace.</p>
+          </button>
+          <button class="ms-card" data-mode="tour">
+            <span class="ms-card-tag">Guided</span>
+            <h3 class="ms-card-title">AUTO TOUR</h3>
+            <p class="ms-card-desc">Sit back and relax. The car drives itself to every section and walks you through my portfolio automatically.</p>
+          </button>
+          <button class="ms-card" data-mode="classic">
+            <span class="ms-card-tag">Traditional</span>
+            <h3 class="ms-card-title">CLASSIC VIEW</h3>
+            <p class="ms-card-desc">No 3D. Just a clean, scrollable webpage with all my information laid out simply.</p>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="hud">
+      <div id="mini-map-wrap"><canvas id="mini-map" width="170" height="170"></canvas></div>
+      <div id="controls-hint">Arrow Keys: Drive | E: Enter Zone | ESC: Close</div>
+      <div id="zone-name"></div>
+      <div id="intro-text">Cinematic flyover...</div>
+      <div id="zone-prompt">Press E to Enter</div>
+      <div id="tour-hud">
+        <span id="tour-label">AUTO TOUR — 1 / 6</span>
+        <button id="tour-skip-btn">Exit Tour</button>
+      </div>
+    </div>
+
+    <div id="overlay">
+      <article class="modal">
+        <header class="modal-header">
+          <div>
+            <h2 class="modal-title" id="modal-title"></h2>
+            <p class="modal-subtitle" id="modal-subtitle"></p>
+          </div>
+          <button class="close-btn" id="close-overlay" aria-label="Close">✕</button>
+        </header>
+        <section id="modal-content"></section>
+      </article>
+    </div>
+
+    <div id="classic-view"></div>
+
+    <div id="mobile-controls" aria-label="Mobile controls">
+      <div class="dpad">
+        <button class="up" data-key="up">▲</button>
+        <button class="left" data-key="left">◀</button>
+        <button class="enter" data-key="enter">ENTER</button>
+        <button class="right" data-key="right">▶</button>
+        <button class="down" data-key="down">▼</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script type="module" src="./scene.js"></script>
+</body>
+</html>
