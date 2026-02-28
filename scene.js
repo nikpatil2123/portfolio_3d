@@ -478,7 +478,7 @@ function updateClouds(dt) {
 function updateFollowCamera() {
   const heading = car.getHeading();
   const target = car.getPosition();
-  const localOffset = new THREE.Vector3(0, 31, 38);
+  const localOffset = new THREE.Vector3(0, 31, -38);
   const rotation = new THREE.Matrix4().makeRotationY(heading * 0.32);
   localOffset.applyMatrix4(rotation);
 
