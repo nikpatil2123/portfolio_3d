@@ -126,12 +126,15 @@ body.loading {
 .nav {
     position: fixed;
     top: 0; left: 0; width: 100%;
-    padding: 2rem 4vw;
+    padding: 1.5rem 4vw;
     display: flex;
     justify-content: space-between;
     align-items: center;
     z-index: 100;
-    mix-blend-mode: difference;
+    background: rgba(15, 30, 60, 0.85); /* Little blue */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
 }
 
 .nav-brand, .nav-status, .menu-btn {
@@ -476,8 +479,30 @@ body.loading {
 }
 
 @media (max-width: 768px) {
-    .project-panel { width: 75vw; min-width: 0; }
+    .projects-sticky { 
+        height: auto; 
+        padding-top: 10vh;
+    }
+    .projects-slider { 
+        flex-direction: column; 
+        width: 100%; 
+    }
+    .project-panel { 
+        width: 100%; 
+        min-width: 0; 
+        margin-bottom: 4rem;
+    }
+    .project-panel.empty { display: none; }
+    
     .nav-status { display: none; }
     .hero-bottom { flex-direction: column; align-items: flex-start; gap: 2rem; }
     .footer-bottom { flex-direction: column; align-items: flex-start; gap: 3rem; }
+    
+    .hero-title {
+        font-size: clamp(3rem, 15vw, 6rem);
+    }
+    .indent {
+        margin-left: 5vw;
+    }
+    .cursor-outline { display: none; }
 }
