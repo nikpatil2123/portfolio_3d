@@ -1,182 +1,81 @@
-// Register GSAP plugins
-gsap.registerPlugin(ScrollTrigger);
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-document.addEventListener('DOMContentLoaded', () => {
+// Dusty car: paint the dirt, then erase it where the pointer goes.
+const dirt = document.getElementById('dirt');
+const g = dirt.getContext('2d');
+function paintDirt() {
+  g.globalCompositeOperation = 'source-over';
+  g.clearRect(0, 0, 600, 360);
+  g.fillStyle = 'rgba(128,104,72,.88)';
+  g.fillRect(0, 0, 600, 360);
+  let seed = 7;
+  const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  for (let i = 0; i < 260; i++) {
+    g.fillStyle = `rgba(70,52,32,${0.15 + random() * 0.4})`;
+    g.beginPath();
+    g.arc(random() * 600, random() * 360, 2 + random() * 16, 0, 7);
+    g.fill();
+  }
+  g.fillStyle = '#f2ede1';
+  g.textAlign = 'center';
+  g.font = "700 54px 'Caveat', cursive";
+  g.fillText('wash me!', 300, 70);
+}
+function wipe(e) {
+  if (e.pointerType === 'touch' && !e.buttons) return;
+  const box = dirt.getBoundingClientRect();
+  g.globalCompositeOperation = 'destination-out';
+  g.beginPath();
+  g.arc((e.clientX - box.left) * 600 / box.width, (e.clientY - box.top) * 360 / box.height, 38, 0, 7);
+  g.fill();
+}
+paintDirt();
+document.fonts.ready.then(paintDirt);
+dirt.addEventListener('pointerdown', wipe);
+dirt.addEventListener('pointermove', wipe);
+document.getElementById('dirty').addEventListener('click', paintDirt);
 
-    // 1. Preloader Animation
-    const preloader = document.querySelector('.preloader');
-    const counter = document.querySelector('.loader-counter');
-    
-    let count = 0;
-    const updateCounter = () => {
-        if (count < 100) {
-            count += Math.floor(Math.random() * 10) + 1;
-            if (count > 100) count = 100;
-            counter.textContent = count + '%';
-            setTimeout(updateCounter, 50);
-        } else {
-            // Loading complete animation
-            gsap.to('.loader-counter, .loader-text', {
-                y: -50,
-                opacity: 0,
-                duration: 0.8,
-                ease: "power3.inOut"
-            });
-            
-            gsap.to(preloader, {
-                yPercent: -100,
-                duration: 1.2,
-                ease: "expo.inOut",
-                delay: 0.5,
-                onComplete: () => {
-                    document.body.classList.remove('loading');
-                    initAnimations();
-                }
-            });
-        }
-    };
-    updateCounter();
+// Salon booking demo. Nothing is sent anywhere.
+const reply = document.getElementById('reply');
+const confetti = document.getElementById('confetti');
+document.querySelectorAll('.slots button').forEach((button) => {
+  button.addEventListener('click', () => {
+    reply.querySelectorAll('.time').forEach((el) => { el.textContent = button.textContent; });
+    reply.hidden = false;
+    confetti.classList.remove('go');
+    void confetti.offsetWidth; // restart the burst
+    confetti.classList.add('go');
+  });
+});
 
-    // 2. Smooth Scrolling (Lenis)
-    const lenis = new Lenis({
-        duration: 1.2,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), 
-        direction: 'vertical',
-        gestureDirection: 'vertical',
-        smooth: true,
-        mouseMultiplier: 1,
-        smoothTouch: false,
-        touchMultiplier: 2,
-        infinite: false,
-    });
+// Draggable stickers.
+document.querySelectorAll('.sticker').forEach((el) => {
+  let x = 0, y = 0, startX = 0, startY = 0, held = false;
+  el.addEventListener('pointerdown', (e) => {
+    held = true;
+    startX = e.clientX - x;
+    startY = e.clientY - y;
+    el.setPointerCapture(e.pointerId);
+    el.style.zIndex = 5;
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (!held) return;
+    x = e.clientX - startX;
+    y = e.clientY - startY;
+    el.style.transform = `translate(${x}px, ${y}px) rotate(var(--r))`;
+  });
+  el.addEventListener('pointerup', () => { held = false; });
+  el.addEventListener('pointercancel', () => { held = false; });
+});
 
-    function raf(time) {
-        lenis.raf(time);
-        requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
-
-    // Integrate Lenis with ScrollTrigger
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add((time)=>{
-        lenis.raf(time * 1000);
-    });
-    gsap.ticker.lagSmoothing(0, 0);
-
-    // 3. Custom Cursor Logic
-    const cursorDot = document.querySelector('.cursor-dot');
-    const cursorOutline = document.querySelector('.cursor-outline');
-    let mouseX = 0, mouseY = 0;
-    let outlineX = 0, outlineY = 0;
-
-    window.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        
-        // Dot follows instantly
-        cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
-    });
-
-    // Outline follows with easing
-    const renderCursor = () => {
-        outlineX += (mouseX - outlineX) * 0.15;
-        outlineY += (mouseY - outlineY) * 0.15;
-        cursorOutline.style.transform = `translate(${outlineX}px, ${outlineY}px)`;
-        requestAnimationFrame(renderCursor);
-    };
-    requestAnimationFrame(renderCursor);
-
-    // Hover states for cursor
-    const hoverTargets = document.querySelectorAll('.hover-target');
-    hoverTargets.forEach(target => {
-        target.addEventListener('mouseenter', () => {
-            const text = target.getAttribute('data-cursor');
-            if(text) {
-                cursorOutline.setAttribute('data-text', text);
-                cursorOutline.classList.add('hover-text');
-            } else {
-                cursorOutline.classList.add('hover');
-            }
-        });
-        target.addEventListener('mouseleave', () => {
-            cursorOutline.classList.remove('hover');
-            cursorOutline.classList.remove('hover-text');
-            cursorOutline.removeAttribute('data-text');
-        });
-    });
-
-
-    // 4. GSAP Animations (initialized after preloader)
-    function initAnimations() {
-        
-        // Hero Text Entry
-        gsap.to('.line-inner', {
-            y: 0,
-            duration: 1.5,
-            ease: "power4.out",
-            stagger: 0.1
-        });
-
-        // About Text Reveal (Split text effect manually via opacity here for simplicity)
-        gsap.from('.reveal-text', {
-            scrollTrigger: {
-                trigger: '.about',
-                start: 'top 80%',
-            },
-            y: 50,
-            opacity: 0,
-            duration: 1.2,
-            ease: "power3.out"
-        });
-
-        // Horizontal Scroll for Projects
-        const projectsContainer = document.querySelector('.projects-slider');
-        
-        // Only init horizontal scroll on desktop
-        if(window.innerWidth > 768) {
-            let scrollTween = gsap.to(projectsContainer, {
-                x: () => -(projectsContainer.scrollWidth - window.innerWidth),
-                ease: "none",
-                scrollTrigger: {
-                    trigger: ".projects",
-                    pin: true,
-                    scrub: 1,
-                    end: () => "+=" + projectsContainer.scrollWidth
-                }
-            });
-        }
-
-        // Experience Rows Reveal
-        const expRows = document.querySelectorAll('.reveal-row');
-        expRows.forEach((row, i) => {
-            gsap.from(row, {
-                scrollTrigger: {
-                    trigger: row,
-                    start: 'top 90%'
-                },
-                x: -30,
-                opacity: 0,
-                duration: 0.8,
-                delay: i * 0.1,
-                ease: "power2.out"
-            });
-        });
-
-        // Data Columns Reveal
-        const dataCols = document.querySelectorAll('.reveal-col');
-        dataCols.forEach((col, i) => {
-            gsap.from(col, {
-                scrollTrigger: {
-                    trigger: '.data-grid',
-                    start: 'top 80%'
-                },
-                y: 50,
-                opacity: 0,
-                duration: 1,
-                delay: i * 0.2,
-                ease: "power3.out"
-            });
-        });
-    }
-
+// 3D tilt on the screenshots.
+document.querySelectorAll('.print').forEach((el) => {
+  el.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch' || calm.matches) return;
+    const box = el.getBoundingClientRect();
+    const x = (e.clientX - box.left) / box.width - 0.5;
+    const y = (e.clientY - box.top) / box.height - 0.5;
+    el.style.transform = `perspective(700px) rotateX(${-y * 10}deg) rotateY(${x * 12}deg) scale(1.03)`;
+  });
+  el.addEventListener('pointerleave', () => { el.style.transform = ''; });
 });

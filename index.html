@@ -1,218 +1,185 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nikhil Patil — Creative Developer</title>
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Styles -->
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nikhil Patil — Full Stack Web &amp; Mobile Developer</title>
+  <meta name="description" content="Freelance full stack web and mobile developer. Websites for lab instrument companies, gyms, a salon and a car detailing studio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body class="loading">
-    
-    <!-- Custom Cursor -->
-    <div class="cursor-dot"></div>
-    <div class="cursor-outline"></div>
+<body>
+  <header class="wrap top">
+    <b class="brand">Nikhil Patil</b>
+    <nav><a href="#work">The work</a><a href="#route">My route</a><a href="#hello">Say hello</a></nav>
+  </header>
 
-    <!-- Preloader -->
-    <div class="preloader">
-        <div class="loader-counter">0%</div>
-        <div class="loader-text">Loading Experience</div>
+  <main>
+    <section class="wrap hero">
+      <p class="note">hi, I am a full stack developer who likes real problems</p>
+      <h1>I make software<br>for <span class="accent">real places.<svg viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16C90 4 180 22 260 12S370 8 396 14" pathLength="1"/></svg></span></h1>
+      <p class="lead">Lab instrument companies. Gyms. A hair salon. A car studio. Seven freelance sites, all live. Scroll down and open any of them.</p>
+      <div class="stickers">
+        <div class="sticker blue" style="--r: -6deg; --d: -0.0s">React</div>
+        <div class="sticker ink" style="--r: 4deg; --d: -0.5s">Next.js</div>
+        <div class="sticker yellow" style="--r: -3deg; --d: -1.0s">React Native</div>
+        <div class="sticker green" style="--r: 5deg; --d: -1.5s">Node.js</div>
+        <div class="sticker white" style="--r: -4deg; --d: -2.0s">MongoDB</div>
+        <div class="sticker red" style="--r: 7deg; --d: -2.5s">Nginx</div>
+        <p class="note">← drag these around</p>
+      </div>
+    </section>
+
+    <div class="ticker">
+      <div class="ticker-track"><div><span>Sai Auto Detailing</span><i>✦</i><span>Classy Hair Salon</span><i>✦</i><span>Bergmann Analytik</span><i>✦</i><span>Nexaris Scientific</span><i>✦</i><span>Alpigen Scientific</span><i>✦</i><span>Bear Biceps Gym</span><i>✦</i><span>Human Project</span><i>✦</i></div><div aria-hidden="true"><span>Sai Auto Detailing</span><i>✦</i><span>Classy Hair Salon</span><i>✦</i><span>Bergmann Analytik</span><i>✦</i><span>Nexaris Scientific</span><i>✦</i><span>Alpigen Scientific</span><i>✦</i><span>Bear Biceps Gym</span><i>✦</i><span>Human Project</span><i>✦</i></div></div>
     </div>
 
-    <!-- Navigation -->
-    <nav class="nav">
-        <div class="nav-brand">Nikhil Patil &copy; 2026</div>
-        <div class="nav-status">Available for freelance</div>
-        <button class="menu-btn hover-target">Menu</button>
-    </nav>
-
-    <!-- Main Content wrapper for smooth scroll -->
-    <main id="smooth-wrapper">
-        <div id="smooth-content">
-            
-            <!-- Hero Section -->
-            <section class="hero">
-                <div class="hero-container">
-                    <h1 class="hero-title">
-                        <div class="line"><span class="line-inner">NIKHIL</span></div>
-                        <div class="line"><span class="line-inner indent">PATIL</span></div>
-                    </h1>
-                    <div class="hero-bottom">
-                        <div class="hero-role">
-                            <p>Full Stack Web &</p>
-                            <p>Mobile Developer.</p>
-                        </div>
-                        <div class="hero-scroll">
-                            <p>Scroll to explore</p>
-                            <div class="scroll-line"></div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- About/Objective Section -->
-            <section class="about section-pad">
-                <div class="container">
-                    <h2 class="about-text reveal-text">
-                        I am a software developer turning complex problems into elegant digital solutions. I secure high-performance freelance consulting opportunities by leveraging my expertise in full-stack web, mobile development, and scalable server infrastructure.
-                    </h2>
-                </div>
-            </section>
-
-            <!-- Horizontal Scroll Projects Section -->
-            <section class="projects">
-                <div class="projects-sticky">
-                    <div class="projects-header container">
-                        <h2 class="section-title">Selected Work <span class="count">(04)</span></h2>
-                    </div>
-                    
-                    <div class="projects-slider">
-                        <!-- Project 1 -->
-                        <div class="project-panel">
-                            <div class="project-img-wrap hover-target" data-cursor="View">
-                                <div class="project-placeholder p1"></div>
-                            </div>
-                            <div class="project-info">
-                                <h3>Sai Auto Detailing</h3>
-                                <p>Freelance / Web Platform & SEO</p>
-                            </div>
-                        </div>
-
-                        <!-- Project 2 -->
-                        <div class="project-panel">
-                            <div class="project-img-wrap hover-target" data-cursor="View">
-                                <div class="project-placeholder p2"></div>
-                            </div>
-                            <div class="project-info">
-                                <h3>Classy Hair Salon</h3>
-                                <p>Freelance / Booking System & WhatsApp API</p>
-                            </div>
-                        </div>
-
-                        <!-- Project 3 -->
-                        <div class="project-panel">
-                            <div class="project-img-wrap hover-target" data-cursor="View">
-                                <div class="project-placeholder p3"></div>
-                            </div>
-                            <div class="project-info">
-                                <h3>AyurEdu Platform</h3>
-                                <p>University / Full-Stack Next.js & MongoDB</p>
-                            </div>
-                        </div>
-
-                        <!-- Project 4 -->
-                        <div class="project-panel">
-                            <div class="project-img-wrap hover-target" data-cursor="View">
-                                <div class="project-placeholder p4"></div>
-                            </div>
-                            <div class="project-info">
-                                <h3>E-Logbook</h3>
-                                <p>University / Academic Workflow System</p>
-                            </div>
-                        </div>
-                        
-                        <!-- Empty panel for spacing at end -->
-                        <div class="project-panel empty"></div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Experience Section -->
-            <section class="experience section-pad">
-                <div class="container">
-                    <h2 class="section-title mb-large">Experience</h2>
-                    
-                    <div class="exp-list">
-                        <div class="exp-row reveal-row hover-target">
-                            <div class="exp-year">2026 — Present</div>
-                            <div class="exp-role">Full Stack & App Developer</div>
-                            <div class="exp-company">Parul University</div>
-                            <div class="exp-icon"><i class="fas fa-arrow-right"></i></div>
-                        </div>
-                        <div class="exp-row reveal-row hover-target">
-                            <div class="exp-year">2025 — 2026</div>
-                            <div class="exp-role">Full Stack Intern</div>
-                            <div class="exp-company">Parul University</div>
-                            <div class="exp-icon"><i class="fas fa-arrow-right"></i></div>
-                        </div>
-                        <div class="exp-row reveal-row hover-target">
-                            <div class="exp-year">2024 — 2025</div>
-                            <div class="exp-role">Web Developer Intern</div>
-                            <div class="exp-company">Tristana India</div>
-                            <div class="exp-icon"><i class="fas fa-arrow-right"></i></div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            
-            <!-- Skills & Data Section -->
-            <section class="data section-pad">
-                <div class="container">
-                    <div class="data-grid">
-                        <div class="data-col reveal-col">
-                            <h3>Capabilities</h3>
-                            <ul class="clean-list">
-                                <li>ReactJS & Next.js</li>
-                                <li>React Native (Expo)</li>
-                                <li>Node.js & MongoDB</li>
-                                <li>Python & Angular</li>
-                                <li>Server Infrastructure (Nginx, PM2)</li>
-                            </ul>
-                        </div>
-                        <div class="data-col reveal-col">
-                            <h3>Problem Solving</h3>
-                            <p class="large-p">40+</p>
-                            <p class="desc">LeetCode problems solved. Strong focus on Arrays, Strings, Two Pointers, and Hash Tables. Consistent improvement in logical thinking.</p>
-                        </div>
-                        <div class="data-col reveal-col">
-                            <h3>Education</h3>
-                            <ul class="clean-list">
-                                <li><strong>B.S. Computer Science</strong></li>
-                                <li class="sub">Parul University (2023 - 2026)</li>
-                                <li class="mt-small"><strong>Diploma Computer Science</strong></li>
-                                <li class="sub">Parul University (2020 - 2023)</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Footer -->
-            <footer class="footer">
-                <div class="container">
-                    <h2 class="footer-title hover-target">Let's Talk.</h2>
-                    <div class="footer-bottom">
-                        <div class="footer-contact">
-                            <a href="mailto:nikpatil2123@gmail.com" class="hover-target">nikpatil2123@gmail.com</a>
-                            <span>+91-7096589655</span>
-                        </div>
-                        <div class="footer-socials">
-                            <a href="#" class="hover-target">LinkedIn</a>
-                            <a href="#" class="hover-target">GitHub</a>
-                            <a href="#" class="hover-target">HackerRank</a>
-                        </div>
-                    </div>
-                </div>
-            </footer>
-
+    <section id="work" class="band yellow">
+      <div class="wrap job">
+        <div class="job-text rise">
+          <p class="mono">JOB 01 · FREELANCE</p>
+          <h2>Sai Auto Detailing</h2>
+          <p>A car detailing studio in Bettiah, Bihar. Service pages, before and after work, appointment booking and local SEO.</p>
+          <p class="mono">website · booking · SEO</p>
+          <a class="print" href="https://saiautodetailing.in/" target="_blank" rel="noopener" style="--r: -1.5deg">
+            <img src="images/sai.jpg" alt="Home page of Sai Auto Detailing" width="960" height="600" loading="lazy">
+            <span class="print-label"><span>saiautodetailing.in</span><b>visit ↗</b></span>
+          </a>
         </div>
-    </main>
+        <div class="toy wide">
+          <div class="car">
+            <svg viewBox="0 0 600 360" aria-hidden="true">
+              <rect width="600" height="360" fill="#2438d6"/><path d="M0 290H600V360H0z" fill="#161513"/>
+              <path d="M70 270V215Q75 190 120 184L190 120Q205 106 230 106H370Q395 106 415 122L480 184Q540 190 545 220V270Z" fill="#ff4f1f" stroke="#161513" stroke-width="6" stroke-linejoin="round"/>
+              <path d="M208 132H290V182H155ZM312 132H385L450 182H312Z" fill="#bfe3ff" stroke="#161513" stroke-width="5" stroke-linejoin="round"/>
+              <g fill="#161513" stroke="#f2ede1" stroke-width="10"><circle cx="175" cy="272" r="42"/><circle cx="440" cy="272" r="42"/></g>
+              <path d="M95 205h40M225 150l30-12M330 215h70" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+              <g class="twinkle" fill="#ffd23f"><path d="M95 70q4 22 26 26-22 4-26 26-4-22-26-26 22-4 26-26zM505 70q4 18 22 22-18 4-22 22-4-18-22-22 18-4 22-22z"/></g>
+            </svg>
+            <canvas id="dirt" width="600" height="360" role="img" aria-label="Dusty layer over a car. Drag to wipe it clean."></canvas>
+          </div>
+          <div class="toy-row">
+            <p class="note">rub the car. detail it yourself!</p>
+            <button type="button" id="dirty">Make it dirty again</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <!-- GSAP & Plugins -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <!-- Lightweight smooth scroll alternative to Locomotive -->
-    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
-    
-    <script src="main.js"></script>
+    <section class="band">
+      <div class="wrap job flip">
+        <div class="job-text rise">
+          <p class="mono">JOB 02 · FREELANCE</p>
+          <h2>Classy Hair Salon</h2>
+          <p>A salon in Jagdalpur, with online appointment booking and the WhatsApp API.</p>
+          <p class="mono">website · booking · WhatsApp API</p>
+          <a class="print" href="https://classyhairsalon.shop/" target="_blank" rel="noopener" style="--r: 1.5deg">
+            <img src="images/classy.jpg" alt="Home page of Classy Hair Salon" width="960" height="600" loading="lazy">
+            <span class="print-label"><span>classyhairsalon.shop</span><b>visit ↗</b></span>
+          </a>
+        </div>
+        <div class="toy">
+          <div class="phone">
+            <h3>Classy Hair Salon</h3>
+            <p class="bubble">Hi! Want a haircut today? Pick a time.</p>
+            <div class="slots"><button type="button">11:00</button><button type="button">2:30</button><button type="button">6:00</button></div>
+            <div id="reply" aria-live="polite" hidden>
+              <p class="bubble me"><span class="time"></span> please</p>
+              <p class="bubble">Done. You are booked for <span class="time"></span>. See you!</p>
+            </div>
+            <div id="confetti" aria-hidden="true"><i style="--x: -170px; --y: -150px; --c: var(--red)"></i><i style="--x: -120px; --y: -200px; --c: var(--blue)"></i><i style="--x: -60px; --y: -170px; --c: var(--yellow)"></i><i style="--x: 0px; --y: -220px; --c: var(--red)"></i><i style="--x: 60px; --y: -180px; --c: var(--blue)"></i><i style="--x: 120px; --y: -205px; --c: var(--yellow)"></i><i style="--x: 170px; --y: -140px; --c: var(--red)"></i><i style="--x: -150px; --y: -60px; --c: var(--yellow)"></i><i style="--x: 150px; --y: -70px; --c: var(--blue)"></i><i style="--x: -90px; --y: -110px; --c: var(--red)"></i><i style="--x: 95px; --y: -115px; --c: var(--yellow)"></i><i style="--x: 30px; --y: -140px; --c: var(--ink)"></i></div>
+          </div>
+          <p class="note">tap a time. this is a demo, nothing is sent.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band blue">
+      <div class="wrap stack">
+        <div class="rise"><h2>Lab instrument companies.</h2><p class="note">long product catalogues, made easy to browse</p></div>
+        <div class="cards">
+        <article class="card rise">
+          <a class="print" href="https://bergmannanalytikgmbh.com/" target="_blank" rel="noopener" style="--r: -1.2deg">
+            <img src="images/bergmann.jpg" alt="Home page of Bergmann Analytik" width="960" height="600" loading="lazy">
+            <span class="print-label"><span>bergmannanalytikgmbh.com</span><b>visit ↗</b></span>
+          </a>
+          <h3>Bergmann Analytik</h3>
+          <p>Analytical instruments company in Jena, Germany. Product catalogue, blog and quote requests.</p>
+        </article>
+        <article class="card rise">
+          <a class="print" href="https://www.nexarisscientificinc.com/" target="_blank" rel="noopener" style="--r: 1deg">
+            <img src="images/nexaris.jpg" alt="Home page of Nexaris Scientific" width="960" height="600" loading="lazy">
+            <span class="print-label"><span>nexarisscientificinc.com</span><b>visit ↗</b></span>
+          </a>
+          <h3>Nexaris Scientific</h3>
+          <p>Laboratory and analytical instruments, with a large catalogue sorted by category.</p>
+        </article>
+        <article class="card rise">
+          <a class="print" href="https://alpigenscientific.com/" target="_blank" rel="noopener" style="--r: -0.8deg">
+            <img src="images/alpigen.jpg" alt="Home page of Alpigen Scientific" width="960" height="600" loading="lazy">
+            <span class="print-label"><span>alpigenscientific.com</span><b>visit ↗</b></span>
+          </a>
+          <h3>Alpigen Scientific</h3>
+          <p>Scientific instruments from Neuchâtel, Switzerland. Product slider, categories and enquiry form.</p>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band green">
+      <div class="wrap stack">
+        <div class="rise"><h2>Gyms and fitness.</h2><p class="note">built to get people through the door</p></div>
+        <div class="cards">
+        <article class="card rise">
+          <a class="print" href="https://www.bearbicepsgymandfitness.in/" target="_blank" rel="noopener" style="--r: 1deg">
+            <img src="images/bearbiceps.jpg" alt="Home page of Bear Biceps Gym" width="960" height="600" loading="lazy">
+            <span class="print-label"><span>bearbicepsgymandfitness.in</span><b>visit ↗</b></span>
+          </a>
+          <h3>Bear Biceps Gym</h3>
+          <p>A gym in Vadodara near Waghodia Road. Services, membership plans and member reviews.</p>
+        </article>
+        <article class="card rise">
+          <a class="print" href="https://humanproject-one.vercel.app/" target="_blank" rel="noopener" style="--r: -1deg">
+            <img src="images/human.jpg" alt="Home page of Human Project" width="960" height="600" loading="lazy">
+            <span class="print-label"><span>humanproject-one.vercel.app</span><b>visit ↗</b></span>
+          </a>
+          <h3>Human Project</h3>
+          <p>A coaching programme for body transformation. Bold dark landing page with before and after results.</p>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="route" class="band">
+      <div class="wrap route">
+        <div class="rise">
+          <h2>My route, printed like a receipt.</h2>
+          <p class="note">also: 40+ LeetCode problems, mostly arrays, strings and hash tables</p>
+        </div>
+        <div class="receipt">
+          <p class="receipt-head">NIKHIL PATIL · SO FAR</p>
+        <div class="row"><div><span>Full Stack &amp; App Dev</span><span>2026–now</span></div><p>Parul University</p></div>
+        <div class="row"><div><span>Full Stack Intern</span><span>2025–26</span></div><p>Parul University</p></div>
+        <div class="row"><div><span>Web Dev Intern</span><span>2024–25</span></div><p>Tristana India</p></div>
+        <div class="row"><div><span>B.Tech Computer Science</span><span>2023–26</span></div><p>Parul University</p></div>
+        <div class="row"><div><span>Diploma, Computer Sci.</span><span>2020–23</span></div><p>Parul University</p></div>
+          <p class="receipt-foot">NEXT ITEM: YOUR PROJECT?</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="hello">
+    <div class="wrap stack">
+      <p class="note">got a shop, a class or a wild idea?</p>
+      <h2>Let's build it.</h2>
+      <div class="contact"><a class="pill solid" href="mailto:nikpatil2123@gmail.com">nikpatil2123@gmail.com</a><a class="pill" href="tel:+917096589655">+91-7096589655</a></div>
+      <div class="socials"><a href="https://github.com/nikpatil2123" target="_blank" rel="noopener">GitHub</a><span>LinkedIn</span><span>HackerRank</span></div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
 </body>
 </html>
